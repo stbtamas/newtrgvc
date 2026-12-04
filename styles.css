@@ -1058,156 +1058,191 @@ h1,h2,h3 { font-family:"Segoe UI Variable Display", "Aptos Display", "Inter", "S
 
 
 /* ================================================================
-   TRGVC V3.10 — HERO "ON TONIGHT" ALBUM RELEASE COUNTDOWN (1 DEC 2026)
-   External stylesheet rules (strict CSP compliant, zero inline styles)
+   TRGVC V3.12 — UNCROPPED HERO LOGO FRAMING & UNIFIED RELEASE DOCK
+   Fixes top logo clipping and aligns the On Tonight Spotify strip
+   cleanly across the full width of the hero glass panel.
    ================================================================ */
-.hero-countdown-pod [hidden],
-#ot-catalogue-card [hidden] {
-  display: none !important;
+
+/* 1. Uncropped Hero Artwork Framing (Zero Top Clipping at All Sizes) */
+.hero.hero-fullscreen {
+  background: #050711;
 }
-.hero-fullscreen .hero-intro-bar.hero-has-countdown {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas:
-    "copy countdown actions"
-    "copy countdown micro";
-  align-items: center;
-  column-gap: clamp(16px, 2vw, 28px);
-  row-gap: 10px;
+.hero-fullscreen .hero-art {
+  inset: 0 0 clamp(210px, 16vw, 248px) 0;
+  height: auto;
+  overflow: hidden;
 }
-.hero-has-countdown .hero-countdown-pod {
-  grid-area: countdown;
+.hero-fullscreen .hero-art::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: url("trgvc-hero-1080.webp") center center / cover no-repeat;
+  filter: blur(28px) brightness(0.46) saturate(1.12);
+  opacity: 0.78;
 }
-.hero-countdown-pod {
+.hero-fullscreen .hero-art picture {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(226, 115, 238, 0.34);
+  justify-content: center;
+  padding: 36px 0 6px;
+}
+.hero-fullscreen .hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center center !important;
+  filter: contrast(1.02) saturate(1.03);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+.hero-fullscreen .hero-vignette {
   background:
-    linear-gradient(135deg, rgba(217, 70, 239, 0.14) 0%, rgba(12, 16, 28, 0.88) 55%, rgba(0, 216, 255, 0.10) 100%);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  min-width: 0;
+    linear-gradient(0deg, #050711 0%, rgba(5, 7, 17, 0.82) 18%, rgba(5, 7, 17, 0.14) 36%, transparent 56%),
+    linear-gradient(180deg, rgba(5, 7, 17, 0.42) 0%, transparent 16%);
 }
-.hero-countdown-pod.is-live {
-  border-color: rgba(29, 185, 84, 0.55);
-  background:
-    linear-gradient(135deg, rgba(29, 185, 84, 0.16) 0%, rgba(12, 16, 28, 0.90) 60%, rgba(0, 216, 255, 0.10) 100%);
+.hero-fullscreen .hero-inner {
+  padding-top: clamp(14px, 1.4vw, 22px);
+  padding-bottom: clamp(12px, 1.4vw, 20px);
 }
-.ot-thumb {
-  width: 56px;
-  height: 56px;
-  border-radius: 8px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #0b0e18;
-}
-.ot-pod-body {
+
+/* 2. Unified Two-Row Hero Glass Dock (Exact Left & Right Rail Alignment) */
+.hero-fullscreen .hero-intro-bar.hero-unified-dock {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-width: 0;
+  align-items: stretch;
+  gap: 0;
+  padding: clamp(15px, 1.5vw, 21px) clamp(18px, 2vw, 28px) clamp(13px, 1.2vw, 17px);
+  border: 1px solid rgba(230, 235, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(7, 10, 19, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.38);
 }
-.ot-pod-eyebrow {
-  display: inline-flex;
+.hero-dock-top {
+  display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #f0b7fb;
+  justify-content: space-between;
+  gap: clamp(18px, 2.5vw, 36px);
+}
+.hero-unified-dock .hero-intro {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.hero-unified-dock .hero-intro h1 {
+  margin: 4px 0 4px;
+  font-size: clamp(23px, 2.15vw, 36px);
+  line-height: 1.08;
+}
+.hero-unified-dock .hero-intro p {
+  max-width: 54ch;
+  font-size: clamp(12px, 0.95vw, 14px);
+}
+.hero-unified-dock .hero-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-unified-dock .hero-actions .btn {
+  min-height: 46px;
+  padding: 12px 20px;
+  min-width: 164px;
   white-space: nowrap;
 }
-.hero-countdown-pod.is-live .ot-pod-eyebrow {
-  color: #86efac;
+
+/* Integrated Bottom Strip — Flush Left & Flush Right with Top Row */
+.hero-release-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
 }
-.ot-pod-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #e273ee;
-  box-shadow: 0 0 10px rgba(226, 115, 238, 0.9);
-  flex-shrink: 0;
-}
-.hero-countdown-pod.is-live .ot-pod-dot {
-  background: #1db954;
-  box-shadow: 0 0 10px rgba(29, 185, 84, 0.9);
-}
-.ot-pod-row {
+.ot-strip-left {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+}
+.ot-strip-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0b0e18;
+}
+.ot-strip-meta {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
 }
-.ot-pod-title {
-  font-family: "Segoe UI Variable Display", "Aptos Display", "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: 18px;
-  font-weight: 820;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: #ffffff;
-  white-space: nowrap;
-}
-.ot-timer {
+.ot-strip-badge {
   display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  font-variant-numeric: tabular-nums;
-}
-.ot-unit {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 2px;
-  padding: 4px 7px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.065);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-}
-.ot-val {
-  font-size: 14px;
-  font-weight: 850;
-  line-height: 1;
-  color: #ffffff;
-}
-.ot-lbl {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #aeb7c9;
-}
-.ot-sep {
-  font-size: 12px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.35);
-}
-.ot-live-pill {
+  align-items: center;
+  gap: 6px;
   padding: 4px 9px;
   border-radius: 999px;
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.12em;
-  background: rgba(29, 185, 84, 0.2);
-  border: 1px solid rgba(29, 185, 84, 0.65);
+  text-transform: uppercase;
+  background: rgba(29, 185, 84, 0.16);
+  border: 1px solid rgba(29, 185, 84, 0.55);
   color: #86efac;
+  white-space: nowrap;
 }
-.ot-pod-actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.ot-strip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1db954;
+  box-shadow: 0 0 8px rgba(29, 185, 84, 0.9);
   flex-shrink: 0;
 }
-.ot-presave-btn,
-.ot-play-btn {
+.ot-strip-title {
+  font-family: "Segoe UI Variable Display", "Aptos Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 820;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.ot-strip-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #aeb7c9;
+  white-space: nowrap;
+}
+.ot-strip-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.ot-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ot-strip-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 9px 14px;
-  border-radius: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 7px;
   font-size: 10px;
   font-weight: 850;
   letter-spacing: 0.1em;
@@ -1215,26 +1250,47 @@ h1,h2,h3 { font-family:"Segoe UI Variable Display", "Aptos Display", "Inter", "S
   white-space: nowrap;
   transition: transform 0.25s var(--ease-luxe), background 0.25s ease, border-color 0.25s ease;
 }
-.ot-presave-btn {
+.ot-strip-spotify {
   background: #1db954;
   border: 1px solid #1db954;
   color: #05110a;
 }
-.ot-presave-btn:hover {
+.ot-strip-spotify:hover {
   background: #22d362;
   border-color: #22d362;
   transform: translateY(-2px);
 }
-.ot-play-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  color: #ffffff;
+.ot-strip-play {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f3f6ff;
 }
-.ot-play-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+.ot-strip-play:hover {
+  background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-2px);
 }
+.ot-strip-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+.hero-micro-links.ot-strip-links {
+  grid-area: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: flex-end;
+}
+.hero-micro-links.ot-strip-links a {
+  padding: 2px 0;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+
+/* 3. Catalogue "OUT NOW" Badge & Spotify Accent */
 .album-btn.ot-card-spotify {
   background: rgba(29, 185, 84, 0.16);
   border-color: rgba(29, 185, 84, 0.48);
@@ -1245,88 +1301,6 @@ h1,h2,h3 { font-family:"Segoe UI Variable Display", "Aptos Display", "Inter", "S
   border-color: #1db954;
   color: #05110a;
 }
-.upcoming-card.is-live::before {
-  content: 'OUT NOW';
-  background: #1db954;
-  color: #05110a;
-}
-
-@media (max-width: 1320px) {
-  .hero-fullscreen .hero-intro-bar.hero-has-countdown {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "copy actions"
-      "countdown micro";
-    align-items: center;
-  }
-  .hero-has-countdown .hero-countdown-pod {
-    justify-self: start;
-  }
-}
-@media (max-width: 1000px) {
-  .hero-fullscreen .hero-intro-bar.hero-has-countdown {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "copy"
-      "countdown"
-      "actions"
-      "micro";
-    align-items: stretch;
-  }
-  .hero-has-countdown .hero-countdown-pod {
-    justify-self: stretch;
-    justify-content: space-between;
-  }
-}
-@media (max-width: 760px) {
-  .hero.hero-fullscreen {
-    height: auto;
-    min-height: calc(100svh - var(--nav-current));
-  }
-  .hero-fullscreen .hero-art {
-    height: clamp(230px, 44svh, 350px);
-  }
-  .hero-fullscreen .hero-inner {
-    height: auto;
-    min-height: calc(100svh - var(--nav-current));
-  }
-  .hero-fullscreen .hero-spacer {
-    min-height: clamp(165px, 34svh, 280px);
-  }
-  .hero-countdown-pod {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 11px 12px;
-  }
-  .ot-thumb {
-    width: 48px;
-    height: 48px;
-  }
-  .ot-pod-body {
-    flex: 1 1 180px;
-  }
-  .ot-pod-title {
-    font-size: 16px;
-  }
-  .ot-pod-actions {
-    width: 100%;
-  }
-  .ot-presave-btn,
-  .ot-play-btn {
-    flex: 1;
-    min-height: 38px;
-  }
-}
-@media (max-width: 420px) {
-  .ot-unit {
-    padding: 3px 5px;
-  }
-  .ot-val {
-    font-size: 13px;
-  }
-}
-
-/* TRGVC V3.11 — On Tonight "OUT NOW" catalogue badge */
 .new-release-card {
   position: relative;
 }
@@ -1339,16 +1313,113 @@ h1,h2,h3 { font-family:"Segoe UI Variable Display", "Aptos Display", "Inter", "S
   padding: 6px 10px;
   font-size: 10px;
   font-weight: 850;
-  letter-spacing: .14em;
+  letter-spacing: 0.14em;
   background: #1db954;
   color: #05110a;
   border-radius: 4px;
   pointer-events: none;
+}
+
+/* 4. Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .hero-release-strip {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+  .ot-strip-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ot-strip-divider {
+    display: none;
+  }
+  .hero-fullscreen .hero-art {
+    inset: 0 0 clamp(240px, 22vw, 290px) 0;
+  }
+}
+@media (max-width: 900px) {
+  .hero-dock-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .hero-unified-dock .hero-actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 760px) {
+  .hero.hero-fullscreen {
+    height: auto;
+    min-height: calc(100svh - var(--nav-current));
+  }
+  .hero-fullscreen .hero-art {
+    inset: 0 0 auto 0;
+    height: clamp(235px, 44svh, 360px);
+  }
+  .hero-fullscreen .hero-art picture {
+    padding: 28px 6px 6px;
+  }
+  .hero-fullscreen .hero-art img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero-fullscreen .hero-inner {
+    height: auto;
+    min-height: calc(100svh - var(--nav-current));
+  }
+  .hero-fullscreen .hero-spacer {
+    min-height: clamp(190px, 36svh, 300px);
+  }
+  .hero-fullscreen .hero-intro-bar.hero-unified-dock {
+    padding: 14px 14px 13px;
+    background: rgba(7, 10, 19, 0.90);
+  }
+  .hero-unified-dock .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .hero-unified-dock .hero-actions .btn {
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 10px;
+    justify-content: center;
+  }
+  .ot-strip-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .ot-strip-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ot-strip-btn {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 9px;
+  }
+  .hero-micro-links.ot-strip-links {
+    justify-content: flex-start;
+    gap: 6px 12px;
+  }
 }
 @media (max-width: 430px) {
   .new-release-card::before {
     top: 17px;
     left: 16px;
     font-size: 8px;
+  }
+  .ot-strip-thumb {
+    width: 38px;
+    height: 38px;
+  }
+  .ot-strip-title {
+    font-size: 15px;
+  }
+  .ot-strip-sub {
+    font-size: 11px;
   }
 }
