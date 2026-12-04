@@ -6,15 +6,20 @@ const PRIVACY_KEY = "trgvc-privacy-choices-v1";
 const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 const ALBUM_ID_RE = /^[A-Za-z0-9]+$/;
 const ON_TONIGHT_CONFIG = {
-  releaseDateISO: "2026-12-01T00:00:00Z", // 1 December 2026, 00:00 GMT
+  releaseDateISO: "2026-12-01T00:00:00Z",
   upc: "700074815776",
   hyperfollowUrl: "https://distrokid.com/hyperfollow/trgvc/on-tonight",
-  // Paste the 22-char Spotify Album ID from DistroKid's Spotify URI Looker-Upper once live/available.
-  // If left empty on release day, clicking Play automatically loads your live TRGVC Spotify Artist player.
-  spotifyAlbumId: ""
+  spotifyAlbumId: "2WbpFTdwwsIdtNxqtLhZJR"
 };
 
     const ALBUM_DATA = {
+      ontonight: {
+        title: "On Tonight",
+        meta: "December 2026 • 14 Songs",
+        albumId: "2WbpFTdwwsIdtNxqtLhZJR",
+        // 12 tracks indexed from official YouTube releases; the embedded Spotify player loads all 14 tracks directly.
+        tracks: ["On Tonight","Turn It Up Louder","Match My Energy","One More Round","Whole Place Jumping","Hands Off the Dial","Move Like That","Bring It Back","Everybody In","Out All Night","Don't Stop Now","Best Night of the Year"]
+      },
       lights: {
         title: "When the Lights Don't Lie",
         meta: "September 2026 • 14 Songs",
@@ -47,10 +52,7 @@ const ON_TONIGHT_CONFIG = {
       }
     };
 
-    const ALL_SONGS = [
-      { title: "One More Round", albumTitle: "On Tonight (New Single)", key: "ontonight", ytId: "videoseries?list=PL5mv7FjsynbzKMH3jYHHn2i7EziEFpo7-" },
-      { title: "Turn It Up Louder", albumTitle: "On Tonight (Lead Single)", key: "ontonight", ytId: "_9-fsug6184" }
-    ];
+    const ALL_SONGS = [];
     Object.keys(ALBUM_DATA).forEach(k => {
       ALBUM_DATA[k].tracks.forEach(t => {
         ALL_SONGS.push({ title: t, albumTitle: ALBUM_DATA[k].title, albumId: ALBUM_DATA[k].albumId, key: k });
@@ -77,7 +79,7 @@ let latestSyncedMusic = [];
 let latestSyncedGaming = [];
 let currentTopMode = "music";
 let currentVideo = null;
-let currentSpotifyAlbum = "2pYr1NYOShOIZ3zMRmfVVV";
+let currentSpotifyAlbum = "2WbpFTdwwsIdtNxqtLhZJR";
 let modalKey = null;
 let lastFocus = null;
 let feedsPending = false;
@@ -382,76 +384,3 @@ setPanel(!preferences || location.hash === "#privacy-controls");
 window.addEventListener("hashchange",()=>{if(location.hash==="#privacy-controls")setPanel(true);});
 if (hasConsent('youtube'))syncFeeds();
 window.setInterval(()=>{if(hasConsent('youtube')&&document.visibilityState==='visible')syncFeeds();},300000);
-
-// On Tonight — 1 December 2026 release countdown (external & CSP-safe)
-function initOnTonightCountdown() {
-  const pod = document.getElementById('on-tonight-release');
-  if (!pod) return;
-  const targetMs = new Date(ON_TONIGHT_CONFIG.releaseDateISO).getTime();
-  const timerEl = document.getElementById('ot-countdown');
-  const dEl = document.getElementById('ot-days');
-  const hEl = document.getElementById('ot-hours');
-  const mEl = document.getElementById('ot-mins');
-  const sEl = document.getElementById('ot-secs');
-  const statusText = document.getElementById('ot-status-text');
-  const livePill = document.getElementById('ot-live-pill');
-  const primaryCta = document.getElementById('ot-primary-cta');
-  const playBtn = document.getElementById('ot-play-btn');
-  const card = document.getElementById('ot-catalogue-card');
-  const cardMeta = document.getElementById('ot-card-meta');
-  const cardCta = document.getElementById('ot-card-cta');
-  const cardPlayBtn = document.getElementById('ot-card-play-btn');
-
-  function spotifyDestination() {
-    return ON_TONIGHT_CONFIG.spotifyAlbumId && ALBUM_ID_RE.test(ON_TONIGHT_CONFIG.spotifyAlbumId)
-      ? `https://open.spotify.com/album/${ON_TONIGHT_CONFIG.spotifyAlbumId}`
-      : ON_TONIGHT_CONFIG.hyperfollowUrl;
-  }
-
-  let released = false;
-  function setReleasedState() {
-    if (released) return;
-    released = true;
-    pod.classList.add('is-live');
-    if (timerEl) timerEl.hidden = true;
-    if (livePill) livePill.hidden = false;
-    if (statusText) statusText.textContent = 'OUT NOW ON SPOTIFY';
-    if (primaryCta) {
-      primaryCta.href = spotifyDestination();
-      primaryCta.textContent = 'Stream ↗';
-    }
-    if (playBtn) playBtn.hidden = false;
-    if (card) card.classList.add('is-live');
-    if (cardMeta) cardMeta.textContent = 'Dec 2026 • Out Now';
-    if (cardCta) {
-      cardCta.href = spotifyDestination();
-      cardCta.textContent = 'Stream on Spotify ↗';
-    }
-    if (cardPlayBtn) cardPlayBtn.hidden = false;
-  }
-
-  function tick() {
-    const diff = targetMs - Date.now();
-    if (diff <= 0) {
-      setReleasedState();
-      return true;
-    }
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const secs = Math.floor((diff % 60000) / 1000);
-    if (dEl) dEl.textContent = String(days).padStart(2, '0');
-    if (hEl) hEl.textContent = String(hours).padStart(2, '0');
-    if (mEl) mEl.textContent = String(mins).padStart(2, '0');
-    if (sEl) sEl.textContent = String(secs).padStart(2, '0');
-    if (cardMeta) cardMeta.textContent = `1 Dec 2026 • Drops in ${days}d ${String(hours).padStart(2, '0')}h`;
-    return false;
-  }
-
-  if (!tick()) {
-    const intervalId = window.setInterval(() => {
-      if (tick()) window.clearInterval(intervalId);
-    }, 1000);
-  }
-}
-initOnTonightCountdown();

@@ -1325,3 +1325,30 @@ h1,h2,h3 { font-family:"Segoe UI Variable Display", "Aptos Display", "Inter", "S
     font-size: 13px;
   }
 }
+
+/* TRGVC V3.11 — On Tonight "OUT NOW" catalogue badge */
+.new-release-card {
+  position: relative;
+}
+.new-release-card::before {
+  content: 'OUT NOW';
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .14em;
+  background: #1db954;
+  color: #05110a;
+  border-radius: 4px;
+  pointer-events: none;
+}
+@media (max-width: 430px) {
+  .new-release-card::before {
+    top: 17px;
+    left: 16px;
+    font-size: 8px;
+  }
+}
