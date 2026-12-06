@@ -323,16 +323,24 @@ function setQuickSearch(term) {
   const input=document.getElementById('live-song-input');input.value=term;handleSongSearch(term);input.focus();
 }
 function filterSite(zone,shouldScroll=true) {
-  for(const value of ['all','music','gaming']) {
-    const tab=document.getElementById(`tab-${value}`);tab.classList.toggle('active',zone===value);
+  for(const value of ['all','music','gaming','studio']) {
+    const tab=document.getElementById(`tab-${value}`);
+    if (!tab) continue;
+    tab.classList.toggle('active',zone===value);
     tab.setAttribute('aria-pressed',String(zone===value));
   }
-  const music=document.getElementById('music-hub'),gaming=document.getElementById('gaming-hub');
-  music.classList.toggle('hidden-section',zone==='gaming');
-  gaming.classList.toggle('hidden-section',zone==='music');
+  const music=document.getElementById('music-hub');
+  const gaming=document.getElementById('gaming-hub');
+  const studio=document.getElementById('studio-hub');
+  if (music) music.classList.toggle('hidden-section',zone==='gaming'||zone==='studio');
+  if (gaming) gaming.classList.toggle('hidden-section',zone==='music'||zone==='studio');
+  if (studio) studio.classList.toggle('hidden-section',zone==='music'||zone==='gaming');
   if(zone==='music'||zone==='gaming') {
     currentVideo=null;showPlayer(zone,false);
-    if (shouldScroll) document.getElementById(zone+'-hub').scrollIntoView({behavior:'smooth'});
+  }
+  if((zone==='music'||zone==='gaming'||zone==='studio') && shouldScroll) {
+    const target=document.getElementById(zone+'-hub');
+    if (target) target.scrollIntoView({behavior:'smooth'});
   }
 }
 
@@ -384,3 +392,135 @@ setPanel(!preferences || location.hash === "#privacy-controls");
 window.addEventListener("hashchange",()=>{if(location.hash==="#privacy-controls")setPanel(true);});
 if (hasConsent('youtube'))syncFeeds();
 window.setInterval(()=>{if(hasConsent('youtube')&&document.visibilityState==='visible')syncFeeds();},300000);
+
+// TRGVC Studio section: interactive screenshot tabs, walkthrough tabs & accessible lightbox
+(function initTrgvcStudioSection() {
+  const studioRoot = document.getElementById('studio-hub');
+  if (!studioRoot) return;
+
+  const STUDIO_SHOWCASE = {
+    start: {
+      src: 'screen-start-workspace.png',
+      alt: 'TRGVC Studio v2.3.0 Start Workspace launcher with original vector module icons, quick aspect presets, theme selector, and changelog access',
+      title: 'Start Workspace & Creative Suite Hub',
+      desc: 'Jump directly into Video Editor, Photo Darkroom, Audio Mastering, Unified Export Studio, or AI Lab with Quick Aspect Presets (16:9, 9:16, 1:1), 8 workspace themes, and built-in release notes.'
+    },
+    video: {
+      src: 'screen-video-studio.png',
+      alt: 'TRGVC Studio v2.3.0 Video Editor NLE showing live Program Monitor, Wave transition, J/K/L shuttle controls, FX bypass, proxy quality selector, and multi-track timeline',
+      title: 'Multi-Track Video Editor & Motion FX',
+      desc: 'Instant zero-CPU 50GB+ ingest, reload-free dual-deck preview with Constant-Power transition audio, J/K/L shuttle, 1/2 & 1/4 proxy playback, 36 stackable Optical & Lens VFX, Pro Color Grading, and Wave or Dip-to-Black transitions.'
+    },
+    picture: {
+      src: 'screen-picture-studio.png',
+      alt: 'TRGVC Studio v2.3.0 Photo Darkroom with live RGB and Luma Histogram, History Snapshots, drag-and-drop Quick Filters filmstrip, and Pro Input Levels',
+      title: 'Photo Darkroom & Quick Filters',
+      desc: 'Grade photography and artwork with live RGB & Luma Histogram, non-destructive History Snapshots, Rule-of-Thirds & Golden Spiral guides, drag-and-drop Quick Filters, 8-Band HSL, and 4K AI Upscale.'
+    },
+    audio: {
+      src: 'screen-audio-studio.png',
+      alt: 'TRGVC Audio Visualizer and Synced Lyric Studio showing Radial Pulse spectrum, beat-grid waveform timeline, Effect Controls, and Essential Lyrics',
+      title: 'Song & Visualizer + Audio Mastering',
+      desc: '18+ beat-reactive visualizer templates, live BPM and musical key detection, 3-band mastering EQ with -14 LUFS loudness normalization, and Essential Lyrics with <0.5s smart cue merging.'
+    },
+    export: {
+      src: 'screen-export-studio.png',
+      alt: 'TRGVC Unified Export Studio combining Visualizer Video, Video Export, Audio Master, and Still/Cover modes with Horizontal and Vertical orientation controls',
+      title: 'Unified Export Studio — All Formats, One Console',
+      desc: 'Deliver Visualizer Videos, Video NLE timelines, Audio Masters, and Stills from one hub with Horizontal 16:9 / Vertical 9:16 / Square 1:1 presets, anti-stutter CFR GPU encoding, and live ETA telemetry.'
+    },
+    ai: {
+      src: 'screen-ai-studio.png',
+      alt: 'TRGVC AI Creative Lab featuring Lyria 3 music composer, 4K Image Lab, Video Studio, Live Voice, and Mic Transcribe',
+      title: 'TRGVC AI Creative Lab',
+      desc: 'Compose tracks with Lyria 3, generate and upscale 4K cover art, synthesize video clips, and transcribe vocals directly into your active TRGVC Studio project.'
+    }
+  };
+
+  // 1. Screenshot showcase tabs
+  const showcaseTabs = studioRoot.querySelectorAll('[data-studio-showcase-tab]');
+  const showcaseImg = document.getElementById('studio-showcase-img');
+  const showcaseTitle = document.getElementById('studio-showcase-title');
+  const showcaseDesc = document.getElementById('studio-showcase-desc');
+  const showcaseTrigger = document.getElementById('studio-showcase-trigger');
+
+  showcaseTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-studio-showcase-tab');
+      const item = key ? STUDIO_SHOWCASE[key] : null;
+      if (!item) return;
+      showcaseTabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      if (showcaseImg) {
+        showcaseImg.src = item.src;
+        showcaseImg.alt = item.alt;
+      }
+      if (showcaseTitle) showcaseTitle.textContent = item.title;
+      if (showcaseDesc) showcaseDesc.textContent = item.desc;
+      if (showcaseTrigger) {
+        showcaseTrigger.setAttribute('data-studio-lightbox-src', item.src);
+        showcaseTrigger.setAttribute('data-studio-lightbox-title', item.title);
+      }
+    });
+  });
+
+  // 2. Walkthrough guide tabs
+  const tutorialTabs = studioRoot.querySelectorAll('[data-studio-tutorial-tab]');
+  const tutorialPanels = studioRoot.querySelectorAll('[data-studio-tutorial-panel]');
+  tutorialTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-studio-tutorial-tab');
+      if (!key) return;
+      tutorialTabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      tutorialPanels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-studio-tutorial-panel') !== key;
+      });
+    });
+  });
+
+  // 3. Screenshot lightbox
+  const lightbox = document.getElementById('studio-lightbox');
+  const lightboxImg = document.getElementById('studio-lightbox-img');
+  const lightboxTitle = document.getElementById('studio-lightbox-title');
+  const lightboxClose = document.getElementById('studio-lightbox-close');
+  let studioLastFocus = null;
+
+  function openStudioLightbox(src, title) {
+    if (!lightbox || !lightboxImg || !src) return;
+    studioLastFocus = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = title || 'TRGVC Studio screenshot preview';
+    if (lightboxTitle) lightboxTitle.textContent = title || 'TRGVC Studio Preview';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeStudioLightbox() {
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    if (studioLastFocus && typeof studioLastFocus.focus === 'function') studioLastFocus.focus();
+  }
+
+  studioRoot.querySelectorAll('[data-studio-lightbox-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openStudioLightbox(
+        trigger.getAttribute('data-studio-lightbox-src'),
+        trigger.getAttribute('data-studio-lightbox-title')
+      );
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeStudioLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeStudioLightbox();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+      e.preventDefault();
+      closeStudioLightbox();
+    }
+  });
+})();
