@@ -77,6 +77,7 @@
     "softwareVersion": "2.3.0",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+    "codeRepository": "https://github.com/stbtamas/trgvc-studio",
     "downloadUrl": "https://trgvc.club/download/setup.exe",
     "description": "Neutral-dark creative workstation unifying a multi-track Video NLE with dual-deck Constant-Power transition audio, J/K/L shuttle, playback proxy, 36 stackable Optical VFX, and CFR anti-stutter GPU export; a Photo Darkroom with History Snapshots, Quick Filters, and RGB Histogram; an Audio Mastering & Visualizer stage with synced lyrics; an AI Creative Lab; and a Unified Export Studio for Horizontal 16:9, Vertical 9:16, and Square 1:1 delivery.",
     "author": {
@@ -727,7 +728,7 @@
             <ul class="studio-release-list">
               <li><strong>Clean TRGVC Identity:</strong> Original vector emblems and independent workstation labels across every studio.</li>
               <li><strong>Unified Export Studio:</strong> Visualizer, Video NLE, Audio &amp; Still exports in 16:9 / 9:16 / 1:1 with live ETA.</li>
-              <li><strong>Built-In Changelog:</strong> Browse full release history anytime from the Start bar or status footer.</li>
+              <li><strong>Direct GitHub Updates &amp; Changelog:</strong> Pre-connected to <code class="studio-mono">stbtamas/trgvc-studio</code> with Node.js 24 CI builds and full in-app release history.</li>
             </ul>
           </article>
         </div>
@@ -749,7 +750,7 @@
             <h4>Native Windows setup.exe</h4>
             <p>Self-contained 64-bit desktop app with native FFmpeg hardware GPU encoding.</p>
             <ol class="studio-guide-steps">
-              <li>Click <strong>Download setup.exe (v2.3.0)</strong> to download the installer directly from trgvc.club.</li>
+              <li>Click <strong>Download setup.exe (v2.3.0)</strong> above (or open <a class="studio-inline-link" href="https://github.com/stbtamas/trgvc-studio/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>) to get the Windows installer.</li>
               <li>Run the NSIS wizard for per-user install with Desktop &amp; Start Menu shortcuts.</li>
               <li>Open <strong>TRGVC Studio</strong> natively—launches straight into the Start Workspace.</li>
             </ol>
@@ -758,10 +759,10 @@
           <article class="studio-guide-card">
             <span class="studio-guide-num">02. DIRECT IN-APP UPDATES</span>
             <h4>GitHub Auto-Update &amp; Changelog</h4>
-            <p>Stay current with verified releases and browse every change inside the app.</p>
+            <p>Pre-configured for verified <code class="studio-mono">stbtamas/trgvc-studio</code> releases with full in-app notes.</p>
             <ol class="studio-guide-steps">
               <li>Click <strong>v2.3.0</strong> in the status bar or <strong>Changelog</strong> on the Start page to view release notes.</li>
-              <li>Open <strong>Help → Check for GitHub Updates</strong> and confirm your <code class="studio-mono">stbtamas/trgvc-studio</code>.</li>
+              <li>Open <strong>Help → Check for GitHub Updates</strong> (connected by default to <code class="studio-mono">stbtamas/trgvc-studio</code>).</li>
               <li>Click <strong>Update Now</strong> to download, verify, and run the upgrade automatically.</li>
             </ol>
           </article>
@@ -769,7 +770,7 @@
           <article class="studio-guide-card">
             <span class="studio-guide-num">03. BROWSER &amp; LOCAL SOURCE</span>
             <h4>Offline PWA &amp; Source Build</h4>
-            <p>Zero install required in Chrome/Edge for WebCodecs GPU speed, or build locally with Node.js 20+.</p>
+            <p>Zero install required in Chrome/Edge for WebCodecs GPU speed, or build locally with Node.js 22+.</p>
             <ol class="studio-guide-steps">
               <li>Use Chrome or Edge for full <strong>WebCodecs GPU</strong> &amp; OffscreenCanvas rendering.</li>
               <li>Click the address-bar <strong>Install</strong> button to run offline as a standalone desktop PWA.</li>
@@ -779,7 +780,7 @@
         </div>
 
         <div class="studio-code-bar" aria-label="Local source installation commands">
-          <span class="studio-code-label">Run locally from source (Node.js 20+ &amp; FFmpeg on PATH):</span>
+          <span class="studio-code-label">Run locally from source (Node.js 22+ &amp; FFmpeg on PATH):</span>
           <code class="studio-mono">git clone https://github.com/stbtamas/trgvc-studio.git &amp;&amp; npm install &amp;&amp; npm run dev</code>
           <span class="studio-code-right">Build Windows installer: <strong class="studio-mono">npm run build:setup-exe</strong></span>
         </div>
@@ -982,7 +983,7 @@ GITHUB_UPDATE_REPO="stbtamas/trgvc-studio"</code></pre>
   </div>
 </div>
 
-<footer class="site-footer"><div class="site-shell footer-main"><div class="footer-brand-col"><a href="index.html" class="footer-logo"><img src="trgvc-logo.webp" alt="" width="46" height="46"><span>TRGVC<span class="brand-dot">.</span></span></a><p>Original music. Real gameplay.<br>An independent UK creator focused on YouTube, albums and streaming platforms.</p></div><div class="footer-links-col"><span class="overline">LISTEN &amp; WATCH</span><nav aria-label="Priority TRGVC links"><a href="#music-hub">Albums &amp; Tracklists</a><a href="#studio-hub">TRGVC Studio (Windows)</a><a href="https://www.youtube.com/channel/UCTJMtzodlcDEYt38qR_0cxQ" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a><a href="https://www.youtube.com/playlist?list=PL5mv7FjsynbzKMH3jYHHn2i7EziEFpo7-" target="_blank" rel="noopener noreferrer">Music Playlist ↗</a><a href="https://www.youtube.com/playlist?list=PLGLaDUSam8Cs" target="_blank" rel="noopener noreferrer">Gaming Playlist ↗</a><a href="https://open.spotify.com/artist/4r17VtPq9uwHDU81ER0E9o" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.apple.com/us/artist/trgvc/1875089429" target="_blank" rel="noopener noreferrer">Apple Music ↗</a></nav></div><div class="footer-links-col"><span class="overline">FOLLOW</span><nav aria-label="Follow TRGVC"><a href="https://www.instagram.com/trgvcofficial" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@trgvc" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://x.com/trgvc" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a><a href="https://www.facebook.com/profile.php?id=61571515744540" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.youtube.com/channel/UCTJMtzodlcDEYt38qR_0cxQ" target="_blank" rel="noopener noreferrer">YouTube ↗</a></nav></div><div class="footer-links-col"><span class="overline">LEGAL</span><nav aria-label="Legal pages"><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="copyright.html">Copyright</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><button type="button" class="privacy-link" data-open-privacy="true">Privacy settings</button></nav></div></div><div class="site-shell footer-more"><span class="overline">ALSO STREAM ON</span><nav aria-label="Additional music platforms"><a href="https://music.youtube.com/channel/UCTJMtzodlcDEYt38qR_0cxQ" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a><a href="https://deezer.com/en/artist/371691531" target="_blank" rel="noopener noreferrer">Deezer ↗</a><a href="https://tidal.com/artist/74097811" target="_blank" rel="noopener noreferrer">Tidal ↗</a><a href="https://music.amazon.co.uk/artists/B0GLXTS1JZ/trgvc" target="_blank" rel="noopener noreferrer">Amazon Music ↗</a></nav></div><div class="site-shell footer-bottom"><span>© 2026 TRGVC. All rights reserved.</span><span class="footer-bottom-links"><a href="index.html">Discover</a><a href="index.html#music-hub">Music</a><a href="index.html#gaming-hub">Gaming</a><a href="index.html#studio-hub">Studio</a><a href="https://steamcommunity.com/id/TRGVC/" target="_blank" rel="noopener noreferrer">Steam ↗</a><a href="https://www.xbox.com/en-GB/play/user/TRGVC1061" target="_blank" rel="noopener noreferrer">Xbox PC ↗</a></span></div></footer>
+<footer class="site-footer"><div class="site-shell footer-main"><div class="footer-brand-col"><a href="index.html" class="footer-logo"><img src="trgvc-logo.webp" alt="" width="46" height="46"><span>TRGVC<span class="brand-dot">.</span></span></a><p>Original music. Real gameplay.<br>An independent UK creator focused on YouTube, albums and streaming platforms.</p></div><div class="footer-links-col"><span class="overline">LISTEN &amp; WATCH</span><nav aria-label="Priority TRGVC links"><a href="#music-hub">Albums &amp; Tracklists</a><a href="#studio-hub">TRGVC Studio (Windows)</a><a href="https://www.youtube.com/channel/UCTJMtzodlcDEYt38qR_0cxQ" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a><a href="https://www.youtube.com/playlist?list=PL5mv7FjsynbzKMH3jYHHn2i7EziEFpo7-" target="_blank" rel="noopener noreferrer">Music Playlist ↗</a><a href="https://www.youtube.com/playlist?list=PLGLaDUSam8Cs" target="_blank" rel="noopener noreferrer">Gaming Playlist ↗</a><a href="https://open.spotify.com/artist/4r17VtPq9uwHDU81ER0E9o" target="_blank" rel="noopener noreferrer">Spotify ↗</a><a href="https://music.apple.com/us/artist/trgvc/1875089429" target="_blank" rel="noopener noreferrer">Apple Music ↗</a></nav></div><div class="footer-links-col"><span class="overline">FOLLOW</span><nav aria-label="Follow TRGVC"><a href="https://www.instagram.com/trgvcofficial" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@trgvc" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://x.com/trgvc" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a><a href="https://www.facebook.com/profile.php?id=61571515744540" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a href="https://www.youtube.com/channel/UCTJMtzodlcDEYt38qR_0cxQ" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://github.com/stbtamas" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></div><div class="footer-links-col"><span class="overline">LEGAL</span><nav aria-label="Legal pages"><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="copyright.html">Copyright</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a><button type="button" class="privacy-link" data-open-privacy="true">Privacy settings</button></nav></div></div><div class="site-shell footer-more"><span class="overline">ALSO STREAM ON</span><nav aria-label="Additional music platforms"><a href="https://music.youtube.com/channel/UCTJMtzodlcDEYt38qR_0cxQ" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a><a href="https://deezer.com/en/artist/371691531" target="_blank" rel="noopener noreferrer">Deezer ↗</a><a href="https://tidal.com/artist/74097811" target="_blank" rel="noopener noreferrer">Tidal ↗</a><a href="https://music.amazon.co.uk/artists/B0GLXTS1JZ/trgvc" target="_blank" rel="noopener noreferrer">Amazon Music ↗</a></nav></div><div class="site-shell footer-bottom"><span>© 2026 TRGVC. All rights reserved.</span><span class="footer-bottom-links"><a href="index.html">Discover</a><a href="index.html#music-hub">Music</a><a href="index.html#gaming-hub">Gaming</a><a href="index.html#studio-hub">Studio</a><a href="https://steamcommunity.com/id/TRGVC/" target="_blank" rel="noopener noreferrer">Steam ↗</a><a href="https://www.xbox.com/en-GB/play/user/TRGVC1061" target="_blank" rel="noopener noreferrer">Xbox PC ↗</a></span></div></footer>
 
 <section id="privacy-controls" class="privacy-controls" aria-labelledby="privacy-controls-title" hidden><div class="privacy-heading"><span class="eyebrow">YOUR CHOICE</span><h2 id="privacy-controls-title">Privacy, on your terms.</h2></div><p>TRGVC uses essential local preferences. YouTube videos and Spotify players stay off until you enable them. Change your choices at any time. Read our <a href="privacy.html">privacy policy</a> and <a href="cookies.html">cookie information</a>.</p><label><input type="checkbox" id="opt-youtube"> Enable YouTube videos and playlist previews</label><label><input type="checkbox" id="opt-spotify"> Enable Spotify players</label><div class="privacy-actions"><button id="privacy-reject" type="button">Reject optional</button><button id="privacy-save" type="button">Save choices</button><button id="privacy-accept" class="primary" type="button">Accept all</button></div></section>
 <script src="app.js" defer></script>

@@ -2167,3 +2167,12 @@ h1,h2,h3 { font-family:"Segoe UI Variable Display", "Aptos Display", "Inter", "S
     justify-content: center;
   }
 }
+.studio-inline-link {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.studio-inline-link:hover {
+  color: #ffffff;
+}
