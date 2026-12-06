@@ -1,5 +1,5 @@
 # TRGVC Studio 1-Click Direct Installer Download
 # Replace the destination URL below if you host setup.exe on Cloudflare R2
 # (e.g. https://downloads.trgvc.club/setup.exe) or a different GitHub repo.
-/download/setup.exe https://downloads.trgvc.club/setup.exe 302
-/setup.exe https://downloads.trgvc.club/setup.exe 302
+/download/setup.exe https://github.com/stbtamas/trgvc-studio/releases/latest/download/setup.exe 302
+/setup.exe https://github.com/stbtamas/trgvc-studio/releases/latest/download/setup.exe 302
